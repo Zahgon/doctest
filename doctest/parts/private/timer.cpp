@@ -9,43 +9,22 @@ namespace doctest {
 namespace detail {
 
 #ifdef DOCTEST_CONFIG_GETCURRENTTICKS
-ticks_t getCurrentTicks() {
-    return DOCTEST_CONFIG_GETCURRENTTICKS();
-}
+ticks_t getCurrentTicks() { __builtin_trap() /* STUB: not implemented */; }
 #elif defined(DOCTEST_PLATFORM_WINDOWS)
-ticks_t getCurrentTicks() {
-    static LARGE_INTEGER hz = {{0}}, hzo = {{0}};
-    if (!hz.QuadPart) {
-        QueryPerformanceFrequency(&hz);
-        QueryPerformanceCounter(&hzo);
-    }
-    LARGE_INTEGER t;
-    QueryPerformanceCounter(&t);
-    return ((t.QuadPart - hzo.QuadPart) * LONGLONG(1000000)) / hz.QuadPart;
-}
+ticks_t getCurrentTicks() { __builtin_trap() /* STUB: not implemented */; }
 #else  // DOCTEST_PLATFORM_WINDOWS
-ticks_t getCurrentTicks() {
-    timeval t;
-    gettimeofday(&t, nullptr);
-    return static_cast<ticks_t>(t.tv_sec) * 1000000 + static_cast<ticks_t>(t.tv_usec);
-}
+ticks_t getCurrentTicks() { __builtin_trap() /* STUB: not implemented */; }
 #endif // DOCTEST_PLATFORM_WINDOWS
 
-void Timer::start() {
-    m_ticks = getCurrentTicks();
-}
+void Timer::start() { __builtin_trap() /* STUB: not implemented */; }
 
-unsigned int Timer::getElapsedMicroseconds() const {
-    return static_cast<unsigned int>(getCurrentTicks() - m_ticks);
-}
+unsigned int Timer::getElapsedMicroseconds() const { __builtin_trap() /* STUB: not implemented */; }
 
 // unsigned int Timer::getElapsedMilliseconds() const {
 //     return static_cast<unsigned int>(getElapsedMicroseconds() / 1000);
 // }
 
-double Timer::getElapsedSeconds() const {
-    return static_cast<double>(getCurrentTicks() - m_ticks) / 1000000.0;
-}
+double Timer::getElapsedSeconds() const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace detail
 } // namespace doctest

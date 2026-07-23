@@ -3,12 +3,6 @@
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH
 
-namespace doctest {
-
-const ContextOptions *getContextOptions() {
-    return DOCTEST_BRANCH_ON_DISABLED(nullptr, detail::g_cs);
-}
-
-} // namespace doctest
+namespace doctest { __builtin_trap() /* STUB: not implemented */; } // namespace doctest
 
 DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP

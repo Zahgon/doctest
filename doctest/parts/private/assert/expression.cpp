@@ -8,7 +8,7 @@ namespace doctest {
 namespace detail {
 
 ExpressionDecomposer::ExpressionDecomposer(assertType::Enum at)
-    : m_at(at) {}
+    : m_at(at) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace detail
 } // namespace doctest
